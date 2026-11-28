@@ -22,6 +22,7 @@
 <meta property="og:url" content="https://sanjaya3d.github.io/LIPI/">
 <meta property="og:image" content="https://sanjaya3d.github.io/LIPI/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LIPI","alternateName":"ලිපි","description":"Live Singlish to Sinhala typing for Windows. Unicode or FM Abhaya.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","softwareVersion":"1.2.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://github.com/sanjaya3d/LIPI/releases/latest/download/lipi.exe","url":"https://sanjaya3d.github.io/LIPI/","author":{"@type":"Person","name":"SANJAYA3D","url":"https://sanjaya3d.github.io/portfolio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 /* ===== LIPI site, new design. Tokens, base, header, hero, stat strip, creator ===== */
 :root{
@@ -70,6 +71,15 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
 .btn.big{min-height:52px;padding:0 22px;font-size:.98rem}
 .btn svg{width:18px;height:18px;flex:none}
 .btn .ver{font:700 .78rem/1 var(--mono);padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.14)}
+/* v1.2.0 release line under download buttons: version, date and size (the last two come from GitHub) */
+.rel{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font:600 .82rem/1.4 var(--mono);color:var(--dim)}
+.rel>span{display:inline-flex;align-items:center}
+.rel [hidden]{display:none}
+.rel .rel-v{color:var(--accent)}
+.rel a{color:var(--muted);text-underline-offset:3px}
+.rel a:hover{color:var(--text)}
+.rel.center{justify-content:center}
+.ver-badge{display:inline-block;margin-left:10px;vertical-align:middle;font:700 .74rem/1 var(--mono);padding:5px 8px;border-radius:6px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--edge2)}
 .icon-btn{width:44px;height:44px;padding:0}
 
 /* ----- header ----- */
@@ -415,9 +425,30 @@ kbd{display:inline-block;min-width:1.9em;padding:3px 9px;border:1px solid var(--
 .rules li::before{content:counter(r);position:absolute;left:20px;top:18px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font:800 .9rem/1 var(--mono)}
 .rules p{color:var(--muted);font-size:.98rem}
 .rules .si-line{margin-top:6px;font-size:.92rem}
-.try{position:sticky;top:96px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.try{position:static;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);overflow:hidden}
 .try h3{padding:16px 20px;font:800 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--surface2)}
-.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--edge)}
+@media (min-width:1021px) and (min-height:900px){.try{position:sticky;top:96px}}
+.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--edge)}
+.pair.is-live{cursor:pointer;transition:background .15s}
+.pair.is-live:hover{background:var(--accent-soft)}
+.pair.is-live:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* live typing box (needs JavaScript, so it starts hidden) */
+.live{padding:16px 20px 18px;border-top:1px solid var(--edge);display:grid;gap:10px}
+.live[hidden]{display:none}
+.live-l{display:flex;justify-content:space-between;gap:10px;font:700 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.live textarea{display:block;width:100%;min-height:68px;max-height:220px;resize:vertical;padding:12px 14px;border-radius:12px;border:1px solid var(--edge2);background:var(--bg);color:var(--text);font:600 1.05rem/1.5 var(--mono)}
+.live textarea::placeholder{color:var(--dim);opacity:1}
+.live textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.live-out{display:block;min-height:68px;padding:12px 14px;border-radius:12px;border:1px dashed var(--accent-line);background:var(--accent-soft);color:var(--text);font-size:1.6rem;font-weight:700;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.live-out:empty::before{content:attr(data-ph);color:var(--dim);font:600 .95rem/1.5 var(--font)}
+.live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.live-bar .btn{min-height:40px;padding:0 16px;font-size:.9rem}
+.live-bar .btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.live-note{font-size:.86rem;font-weight:700;color:var(--accent)}
+.live-fine{font-size:.84rem;color:var(--dim);line-height:1.5}
+.live .si-line{margin-top:-4px;font-size:.84rem}
+.try-hint{padding:14px 20px 12px;border-top:1px solid var(--edge);font-size:.86rem;color:var(--dim)}
+.try-hint[hidden]{display:none}
 .pair .arrow{color:var(--accent);font-weight:800}
 .pair .out{margin-left:auto;font-size:1.45rem;font-weight:700;color:var(--text)}
 
@@ -600,19 +631,20 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <a class="pill" href="#privacy"><span>Built using Rust, about 2 MB of RAM</span><b>Free</b></a>
+        <a class="pill" href="https://github.com/sanjaya3d/LIPI/releases/tag/v1.2.0"><span>v1.2.0 brings a redesigned window</span><b>New</b></a>
         <p class="tagline">Sinhala typing for Windows</p>
         <h1>Type Singlish.<br><em>Get Sinhala.</em> Live.</h1>
         <p class="sub">A small Windows program that turns what you type in English letters (Singlish) into Sinhala letters, the moment you type it. It works in Photoshop, Premiere Pro, Word and any other app where you can type, as Unicode or FM Abhaya.</p>
         <div class="cta-row">
-          <a class="btn solid big" href="https://github.com/sanjaya3d/LIPI/releases/latest/download/lipi.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download LIPI<span class="ver" data-version hidden></span></a>
-          <a class="btn big" href="https://github.com/sanjaya3d/LIPI/releases">All releases</a>
+          <a class="btn solid big" href="https://github.com/sanjaya3d/LIPI/releases/latest/download/lipi.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download LIPI<span class="ver" data-version>v1.2.0</span></a>
           <a class="btn big" href="https://github.com/sanjaya3d/LIPI"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Star on GitHub</a>
         </div>
+        <p class="rel" data-release><span class="rel-v" data-version>v1.2.0</span><span data-date hidden></span><span data-size hidden></span><span>Windows, no installer</span><span><a href="https://github.com/sanjaya3d/LIPI/releases">All releases</a></span></p>
         <ul class="hero-bullets">
           <li>Free software, GPLv3+</li>
           <li>No installer, one exe</li>
           <li>No network code</li>
+          <li><a href="#try-it">Try it in your browser</a></li>
           <li><a href="#is-the-download-safe">Windows may show a SmartScreen warning. Why?</a></li>
         </ul>
       </div>
@@ -787,8 +819,8 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></div>
         <h3>Starts with Windows</h3>
-        <p>Switch on run on startup in Settings, and LIPI starts with Windows. It can also start hidden in the tray.</p>
-        <p class="si-line si" lang="si">Settings තුළ run on startup On කළහොත් LIPI, Windows සමඟම ආරම්භ වේ. එය tray එකේ සැඟවී ආරම්භ වන ලෙසද සැකසිය හැක.</p>
+        <p>Switch on <b>Run on Windows Startup</b> in Settings, and LIPI starts with Windows. It can also start hidden in the tray.</p>
+        <p class="si-line si" lang="si">Settings තුළ <b>Run on Windows Startup</b> On කළහොත් LIPI, Windows සමඟම ආරම්භ වේ. එය tray එකේ සැඟවී ආරම්භ වන ලෙසද සැකසිය හැක.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg></div>
@@ -929,8 +961,22 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
         <li><p>A capital letter that no key uses is read as lowercase, so <code>Kamal</code> gives කමල්.</p><p class="si-line si" lang="si">කිසිදු යතුරක් සඳහා භාවිත නොවන ලොකු අකුරක් කුඩා අකුරක් ලෙස සලකනු ලැබේ. එම නිසා <code>Kamal</code> මඟින් කමල් ලැබේ.</p></li>
         <li><p>Anything LIPI does not know, such as digits and punctuation, is passed through as typed.</p><p class="si-line si" lang="si">LIPI හඳුනා නොගන්නා දේවල්, උදාහරණයක් ලෙස ඉලක්කම් සහ විරාම ලකුණු, ටයිප් කළ ලෙසම යවනු ලැබේ.</p></li>
       </ol>
-      <aside class="try" aria-label="Examples">
-        <h3>Try these</h3>
+      <aside class="try" id="try-it" aria-label="Try LIPI in your browser">
+        <h3>Try it yourself</h3>
+        <div class="live" id="tryLive" hidden>
+          <label class="live-l" for="tryIn"><span>You type</span><span>Singlish</span></label>
+          <textarea id="tryIn" rows="2" maxlength="500" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="aayuboovan"></textarea>
+          <div class="live-l" aria-hidden="true"><span>You get</span><span>Sinhala Unicode</span></div>
+          <output class="live-out si" id="tryOut" lang="si" for="tryIn" aria-live="polite" data-ph="Sinhala appears here"></output>
+          <div class="live-bar">
+            <button class="btn" type="button" id="tryCopy" disabled>Copy Sinhala</button>
+            <button class="btn" type="button" id="tryClear" disabled>Clear</button>
+            <span class="live-note" id="tryNote" role="status"></span>
+          </div>
+          <p class="live-fine">The same key rules as the LIPI program, running in your browser. Nothing you type leaves this page.</p>
+          <p class="si-line si" lang="si">LIPI වැඩසටහනේ යතුරු රීති ම මෙහි browser එකේ ක්&zwj;රියාත්මක වේ. ඔබ ටයිප් කරන දේ මෙම පිටුවෙන් පිටතට නොයයි.</p>
+        </div>
+        <p class="try-hint" id="tryHint" hidden>Or tap an example:</p>
         <div class="pair"><kbd>ammaa</kbd><span class="arrow" aria-hidden="true">&rarr;</span><span class="out si" lang="si">අම්මා</span></div>
         <div class="pair"><kbd>aayuboovan</kbd><span class="arrow" aria-hidden="true">&rarr;</span><span class="out si" lang="si">ආයුබෝවන්</span></div>
         <div class="pair"><kbd>sixhala</kbd><span class="arrow" aria-hidden="true">&rarr;</span><span class="out si" lang="si">සිංහල</span></div>
@@ -1098,10 +1144,10 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
         <details class="q"><summary><span class="qt">The text looks like strange symbols.<span class="si" lang="si">අකුරු අමුතු සංකේත මෙන් පෙනේ.</span></span></summary><div class="ans"><p>That is normal for legacy (FM Abhaya) output when the font is not FM Abhaya. Install the FM Abhaya font and choose it in the app, or switch LIPI to Unicode output.</p><p class="si-line si" lang="si">Font එක FM Abhaya නොවන විට legacy (FM Abhaya) ප්&zwj;රතිදානයේදී මෙය සාමාන්&zwj;යයි. FM Abhaya font එක install කර මෘදුකාංගයේදී එය තෝරන්න, නැතහොත් LIPI Unicode ප්&zwj;රතිදානයට මාරු කරන්න.</p></div></details>
         <details class="q"><summary><span class="qt">In legacy mode the full stop shows as a curl in Photoshop, Premiere Pro or Word.<span class="si" lang="si">Legacy මාදිලියේදී Photoshop, Premiere Pro හෝ Word හි තිත (.) වක්&zwj;ර සලකුණක් ලෙස පෙනේ.</span></span></summary><div class="ans"><p>The app is changing the straight apostrophe, which FM Abhaya uses for the full stop, into a curly "smart quote". Turn smart quotes off in that app. The steps are in <a href="#smart-quotes">Smart quotes</a> above.</p><p class="si-line si" lang="si">FM Abhaya විසින් තිත සඳහා භාවිත කරන සෘජු apostrophe එක, මෘදුකාංගය විසින් වක්&zwj;ර "smart quote" එකක් බවට වෙනස් කරයි. එම මෘදුකාංගයේ smart quotes ක්&zwj;රියා විරහිත කරන්න. ඒ සඳහා පියවර ඉහළ ඇති <a href="#smart-quotes">Smart quotes</a> කොටසේ ඇත.</p></div></details>
         <details class="q"><summary><span class="qt">Can I change the keys that switch typing and output?<span class="si" lang="si">ටයිප් කිරීම සහ ප්&zwj;රතිදානය මාරු කරන යතුරු වෙනස් කළ හැකිද?</span></span></summary><div class="ans"><p>Yes. Edit <code>on_off_key</code> and <code>output_key</code> in <code>settings.txt</code>. To open its folder, press <b>Win + R</b>, type <code>%APPDATA%\LIPI</code> and press Enter. The choices are RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock and Pause, and the two keys must be different. Save the file and restart LIPI.</p><p class="si-line si" lang="si">ඔව්. <code>settings.txt</code> හි <code>on_off_key</code> සහ <code>output_key</code> වෙනස් කරන්න. එහි folder එක විවෘත කිරීමට <b>Win + R</b> එබූ පසු <code>%APPDATA%\LIPI</code> ටයිප් කර Enter එබන්න. තෝරාගත හැකි යතුරු: RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock සහ Pause වේ. යතුරු දෙක එකිනෙකට වෙනස් විය යුතුය. ගොනුව save කර LIPI නැවත ආරම්භ කරන්න.</p></div></details>
-        <details class="q"><summary><span class="qt">How do I start LIPI when Windows starts?<span class="si" lang="si">Windows ආරම්භ වන විට LIPI ආරම්භ කරගන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Click the gear in the title bar and turn on <b>Run on startup</b>. To start hidden in the tray, turn on <b>Start in tray</b> too. If the switch goes back to OFF after you move <code>lipi.exe</code> to another folder, turn it on again.</p><p class="si-line si" lang="si">Title bar එකේ ඇති gear අයිකනය ක්ලික් කර <b>Run on startup</b> on කරන්න. Tray එකේ සැඟවී ආරම්භ වීමට <b>Start in tray</b> ද on කරන්න. <code>lipi.exe</code> වෙනත් folder එකකට ගෙන ගිය පසු switch එක නැවත OFF වුවහොත්, එය නැවත on කරන්න.</p></div></details>
+        <details class="q"><summary><span class="qt">How do I start LIPI when Windows starts?<span class="si" lang="si">Windows ආරම්භ වන විට LIPI ආරම්භ කරගන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Click the gear in the title bar and turn on <b>Run on Windows Startup</b>. To start hidden in the tray, turn on <b>Start Minimized to Tray</b> too. If the switch goes back to OFF after you move <code>lipi.exe</code> to another folder, turn it on again.</p><p class="si-line si" lang="si">Title bar එකේ ඇති gear අයිකනය ක්ලික් කර <b>Run on Windows Startup</b> on කරන්න. Tray එකේ සැඟවී ආරම්භ වීමට <b>Start Minimized to Tray</b> ද on කරන්න. <code>lipi.exe</code> වෙනත් folder එකකට ගෙන ගිය පසු switch එක නැවත OFF වුවහොත්, එය නැවත on කරන්න.</p></div></details>
         <details class="q"><summary><span class="qt">I started LIPI again and nothing opened.<span class="si" lang="si">මම LIPI නැවත ආරම්භ කළා, නමුත් කිසිවක් විවෘත වූයේ නැත.</span></span></summary><div class="ans"><p>Only one LIPI runs at a time. Starting it again brings the first window back, even if it is hidden in the tray (Hidden Icons, the ^ arrow near the clock). If it cannot reach the first one, it shows a message that LIPI is already running.</p><p class="si-line si" lang="si">එකවර ක්&zwj;රියාත්මක වන්නේ එක් LIPI එකක් පමණි. එය නැවත ආරම්භ කළ විට, tray එකේ සැඟවී තිබුණත් (Hidden Icons, ඔරලෝසුව අසල ඇති ^ ඊතලය) පළමු window එක නැවත ඉදිරියට පැමිණේ. පළමු එක වෙත ළඟා විය නොහැකි නම්, LIPI දැනටමත් ක්&zwj;රියාත්මක වන බවට පණිවිඩයක් පෙන්වයි.</p></div></details>
         <details class="q"><summary><span class="qt">How do I close LIPI?<span class="si" lang="si">LIPI වසා දමන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Right click the tray icon and choose <b>Exit</b>, or click the X in the window.</p><p class="si-line si" lang="si">Tray අයිකනය මත දකුණු ක්ලික් කර <b>Exit</b> තෝරන්න, නැතහොත් window එකේ ඇති X ක්ලික් කරන්න.</p></div></details>
-        <details class="q"><summary><span class="qt">How do I remove LIPI?<span class="si" lang="si">LIPI ඉවත් කරන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Turn off <b>Run on startup</b> in Settings if you turned it on. Then close LIPI, delete <code>lipi.exe</code> and the folder <code>%APPDATA%\LIPI</code>. Nothing else is installed.</p><p class="si-line si" lang="si"><b>Run on startup</b> on කර තිබුණේ නම් Settings හි එය off කරන්න. ඉන්පසු LIPI වසා දමා, <code>lipi.exe</code> සහ <code>%APPDATA%\LIPI</code> folder එක මකා දමන්න. වෙනත් කිසිවක් install වී නැත.</p></div></details>
+        <details class="q"><summary><span class="qt">How do I remove LIPI?<span class="si" lang="si">LIPI ඉවත් කරන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Turn off <b>Run on Windows Startup</b> in Settings if you turned it on. Then close LIPI, delete <code>lipi.exe</code> and the folder <code>%APPDATA%\LIPI</code>. Nothing else is installed.</p><p class="si-line si" lang="si"><b>Run on Windows Startup</b> on කර තිබුණේ නම් Settings හි එය off කරන්න. ඉන්පසු LIPI වසා දමා, <code>lipi.exe</code> සහ <code>%APPDATA%\LIPI</code> folder එක මකා දමන්න. වෙනත් කිසිවක් install වී නැත.</p></div></details>
         <details class="q"><summary><span class="qt">Does it work on Mac or Linux?<span class="si" lang="si">Mac හෝ Linux වල වැඩ කරයිද?</span></span></summary><div class="ans"><p>No. LIPI is Windows only, because it uses the Windows keyboard hook.</p><p class="si-line si" lang="si">නැත. LIPI Windows සඳහා පමණි, මන්ද එය Windows keyboard hook එක භාවිත කරයි.</p></div></details>
     </div>
   </div>
@@ -1120,8 +1166,8 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>How LIPI treats your data <span class="si" lang="si">පෞද්ගලිකත්වය</span></h3>
-        <p>LIPI has no network code and sends nothing anywhere. The Show Logs window keeps its lines in memory only, and nothing is saved to a file. The only file the program writes is <code>settings.txt</code>. If you turn on <b>Run on startup</b>, it also adds one entry to your Windows startup list. The <b>Check for updates</b> button only opens a web page in your browser. LIPI itself never goes online.</p>
-        <p class="si-line si" lang="si">LIPI හි network කේත නැත, එය කිසිවක් කිසිතැනකට නොයවයි. Show Logs window එක එහි පේළි තබාගන්නේ memory එකේ පමණක් වන අතර, ගොනුවකට කිසිවක් save නොකෙරේ. වැඩසටහන ලියන එකම ගොනුව <code>settings.txt</code> වේ. ඔබ <b>Run on startup</b> on කළහොත්, එය ඔබේ Windows startup ලැයිස්තුවට එක් entry එකක් ද එක් කරයි. <b>Check for updates</b> බොත්තම කරන්නේ ඔබේ browser එකේ වෙබ් පිටුවක් විවෘත කිරීම පමණි. LIPI කිසිවිටෙක තනිවම online නොයයි.</p>
+        <p>LIPI has no network code and sends nothing anywhere. The Show Logs window keeps its lines in memory only, and nothing is saved to a file. The only file the program writes is <code>settings.txt</code>. If you turn on <b>Run on Windows Startup</b>, it also adds one entry to your Windows startup list. The <b>Check for updates</b> button only opens a web page in your browser. LIPI itself never goes online.</p>
+        <p class="si-line si" lang="si">LIPI හි network කේත නැත, එය කිසිවක් කිසිතැනකට නොයවයි. Show Logs window එක එහි පේළි තබාගන්නේ memory එකේ පමණක් වන අතර, ගොනුවකට කිසිවක් save නොකෙරේ. වැඩසටහන ලියන එකම ගොනුව <code>settings.txt</code> වේ. ඔබ <b>Run on Windows Startup</b> on කළහොත්, එය ඔබේ Windows startup ලැයිස්තුවට එක් entry එකක් ද එක් කරයි. <b>Check for updates</b> බොත්තම කරන්නේ ඔබේ browser එකේ වෙබ් පිටුවක් විවෘත කිරීම පමණි. LIPI කිසිවිටෙක තනිවම online නොයයි.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
@@ -1194,8 +1240,8 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
         <h3>Changes to your system</h3>
-        <p>None by themselves. The only change is one startup entry, added when you turn on <b>Run on startup</b> in Settings and removed when you turn it off. There is no installer. To remove LIPI, see the <a href="#faq">FAQ</a>.</p>
-        <p class="si-line si" lang="si"><b>ඔබේ පද්ධතියට වන වෙනස්කම්:</b> තනිවම කිසිවක් නැත. එකම වෙනස්කම වන්නේ, Settings හි <b>Run on startup</b> on කළ විට එක් කරන සහ off කළ විට ඉවත් කරන, එක් startup entry එකක් පමණි. Installer එකක් නැත. LIPI ඉවත් කිරීමට <a href="#faq">නිතර අසන ප්&zwj;රශ්න</a> බලන්න.</p>
+        <p>None by themselves. The only change is one startup entry, added when you turn on <b>Run on Windows Startup</b> in Settings and removed when you turn it off. There is no installer. To remove LIPI, see the <a href="#faq">FAQ</a>.</p>
+        <p class="si-line si" lang="si"><b>ඔබේ පද්ධතියට වන වෙනස්කම්:</b> තනිවම කිසිවක් නැත. එකම වෙනස්කම වන්නේ, Settings හි <b>Run on Windows Startup</b> on කළ විට එක් කරන සහ off කළ විට ඉවත් කරන, එක් startup entry එකක් පමණි. Installer එකක් නැත. LIPI ඉවත් කිරීමට <a href="#faq">නිතර අසන ප්&zwj;රශ්න</a> බලන්න.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg></div>
@@ -1216,9 +1262,10 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
       <p class="lead">LIPI works in the background. You type, and the Sinhala appears.</p>
       <p class="si-line si" lang="si">LIPI පසුබිමේ ක්&zwj;රියාත්මක වෙයි. ඔබ ටයිප් කරන්න, සිංහල අකුරු ඒ මොහොතේම දිස්වේ.</p>
       <div class="cta-row center">
-        <a class="btn solid big" href="https://github.com/sanjaya3d/LIPI/releases/latest/download/lipi.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download LIPI<span class="ver" data-version hidden></span></a>
+        <a class="btn solid big" href="https://github.com/sanjaya3d/LIPI/releases/latest/download/lipi.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download LIPI<span class="ver" data-version>v1.2.0</span></a>
         <a class="btn big" href="https://github.com/sanjaya3d/LIPI">View the source</a>
       </div>
+      <p class="rel center" data-release><span class="rel-v" data-version>v1.2.0</span><span data-date hidden></span><span data-size hidden></span><span>Windows, no installer</span><span><a href="https://github.com/sanjaya3d/LIPI/releases">All releases</a></span></p>
       <p class="cta-fine"><a href="#is-the-download-safe">Windows may show a SmartScreen warning. Why?</a><span class="si" lang="si">Windows SmartScreen අනතුරු ඇඟවීමක් පෙන්විය හැක. ඇයි?</span></p>
     </div>
   </div>
@@ -1230,7 +1277,7 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#top" aria-label="LIPI home"><img src="assets/logo.png" alt="" width="34" height="34" loading="lazy">LIPI <span class="si" lang="si">ලිපි</span></a>
+        <a class="brand" href="#top" aria-label="LIPI home"><img src="assets/logo.png" alt="" width="34" height="34" loading="lazy">LIPI <span class="si" lang="si">ලිපි</span></a><span class="ver-badge" data-version>v1.2.0</span>
         <p>LIPI works in the background. You type, and the Sinhala appears.</p>
         <p class="si-line si" lang="si">LIPI පසුබිමේ ක්&zwj;රියාත්මක වෙයි. ඔබ ටයිප් කරන්න, සිංහල අකුරු ඒ මොහොතේම දිස්වේ.</p>
         <div class="social">
@@ -1282,6 +1329,79 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   "use strict";
   var root = document.documentElement;
 
+  /* Singlish to Sinhala Unicode. A direct port of engine.rs from the LIPI program:
+     the same key tables (copied from the Rust source by a script) and the same rules.
+     It is checked against the Rust engine on many thousands of inputs before each release. */
+  var KEYS = {"V":[["a","අ"],["aa","ආ"],["A","ඇ"],["Aa","ඈ"],["AA","ඈ"],["i","ඉ"],["ii","ඊ"],["u","උ"],["uu","ඌ"],["R","ඍ"],["Ru","ඎ"],["e","එ"],["ee","ඒ"],["ai","ඓ"],["o","ඔ"],["oo","ඕ"],["au","ඖ"],["ou","ඖ"]],"S":[["a",null],["aa","ා"],["A","ැ"],["Aa","ෑ"],["AA","ෑ"],["i","ි"],["ii","ී"],["u","ු"],["uu","ූ"],["ru","ෘ"],["ruu","ෲ"],["e","ෙ"],["ee","ේ"],["ai","ෛ"],["o","ො"],["oo","ෝ"],["au","ෞ"]],"C":[["k","ක"],["kh","ඛ"],["g","ග"],["gh","ඝ"],["zg","ඟ"],["ch","ච"],["chh","ඡ"],["j","ජ"],["zj","ඦ"],["zk","ඤ"],["zh","ඥ"],["t","ට"],["T","ඨ"],["d","ඩ"],["D","ඪ"],["N","ණ"],["zd","ඬ"],["th","ත"],["thh","ථ"],["dh","ද"],["q","ද"],["dhh","ධ"],["n","න"],["zdh","ඳ"],["zq","ඳ"],["p","ප"],["ph","ඵ"],["b","බ"],["bh","භ"],["m","ම"],["B","ඹ"],["y","ය"],["r","ර"],["l","ල"],["L","ළ"],["w","ව"],["v","ව"],["sh","ශ"],["Sh","ෂ"],["S","ෂ"],["s","ස"],["h","හ"],["f","ෆ"]],"M":[["x","ං"],["zn","ං"],["H","ඃ"],["X","ඞ"]]};
+  var HAL = "්", ZWJ = "‍", YA = "ය", RA = "ර";
+  var USED_CAPS = (function () {
+    var seen = {};
+    [KEYS.V, KEYS.S, KEYS.C, KEYS.M].forEach(function (t) {
+      t.forEach(function (e) { for (var i = 0; i < e[0].length; i++) seen[e[0].charAt(i)] = true; });
+    });
+    return seen;
+  })();
+
+  /* Longest key of the table that the text starts with. */
+  function longest(table, s) {
+    var best = null;
+    for (var i = 0; i < table.length; i++) {
+      var k = table[i][0];
+      if (s.indexOf(k) === 0 && (!best || k.length >= best.n)) best = { n: k.length, v: table[i][1] };
+    }
+    return best;
+  }
+
+  /* Next token. After a consonant we look for vowel signs, otherwise for standalone vowels. */
+  function nextToken(rest, afterConsonant, marksAllowed) {
+    var cand = [];
+    var vw = afterConsonant ? longest(KEYS.S, rest) : longest(KEYS.V, rest);
+    if (vw) cand.push({ n: vw.n, kind: afterConsonant ? "sign" : "vowel", v: vw.v });
+    var cs = longest(KEYS.C, rest);
+    if (cs) cand.push({ n: cs.n, kind: "cons", v: cs.v });
+    if (marksAllowed) {
+      var mk = longest(KEYS.M, rest);
+      if (mk) cand.push({ n: mk.n, kind: "mark", v: mk.v });
+    }
+    var best = null;
+    for (var i = 0; i < cand.length; i++) if (!best || cand[i].n >= best.n) best = cand[i];
+    return best;
+  }
+
+  function lipiConvert(input) {
+    var out = "", pending = null, afterSinhala = false, rest = String(input);
+    while (rest.length) {
+      var first = String.fromCodePoint(rest.codePointAt(0));
+      var hit = nextToken(rest, pending !== null, afterSinhala);
+      /* A capital letter that no key uses ("Kamal") is read as lowercase. */
+      if (!hit && /^[A-Z]$/.test(first) && !USED_CAPS[first]) {
+        hit = nextToken(first.toLowerCase() + rest.slice(1), pending !== null, afterSinhala);
+      }
+      afterSinhala = !!hit;
+      if (hit) {
+        if (hit.kind === "vowel") { out += hit.v; pending = null; }
+        else if (hit.kind === "sign") { if (hit.v) out += hit.v; pending = null; }
+        else if (hit.kind === "mark") { out += hit.v; pending = null; }
+        else {
+          if (pending !== null) {
+            out += HAL;
+            if ((hit.v === YA || hit.v === RA) && pending !== YA && pending !== RA) out += ZWJ;
+          }
+          out += hit.v;
+          pending = hit.v;
+        }
+        rest = rest.slice(hit.n);
+      } else {
+        if (pending !== null) { out += HAL; pending = null; }
+        out += first;
+        rest = rest.slice(first.length);
+      }
+    }
+    if (pending !== null) out += HAL;
+    return out;
+  }
+
+
   /* Theme switch. The early script in the head already set the saved theme. */
   var tbtn = document.querySelector("[data-theme-toggle]");
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -1314,14 +1434,31 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
     window.addEventListener("resize", function () { if (window.innerWidth > 1020) setMenu(false); });
   }
 
-  /* Newest version number. If GitHub cannot be reached, nothing changes. */
+  /* Newest release: version, date and size of lipi.exe. If GitHub cannot be reached, the page keeps its built-in v1.2.0 text. */
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? "" : d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function fmtSize(b) {
+    if (!b || b < 1) return "";
+    return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB";
+  }
+  function fill(sel, text) {
+    if (!text) return;
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) { els[i].textContent = text; els[i].hidden = false; }
+  }
   try {
     fetch("https://api.github.com/repos/sanjaya3d/LIPI/releases/latest")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || !j.tag_name) return;
-        var els = document.querySelectorAll("[data-version]");
-        for (var i = 0; i < els.length; i++) { els[i].textContent = j.tag_name; els[i].hidden = false; }
+        var exe = null, list = j.assets || [];
+        for (var i = 0; i < list.length; i++) { if (list[i].name === "lipi.exe") exe = list[i]; }
+        fill("[data-version]", j.tag_name);
+        fill("[data-date]", fmtDate(j.published_at));
+        fill("[data-size]", exe ? fmtSize(exe.size) : "");
       })
       .catch(function () {});
   } catch (e) {}
@@ -1355,6 +1492,83 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
     inEl.textContent = ""; outEl.textContent = "";
     timer = setTimeout(step, 600);
   }
+
+  /* Try it box: the same key rules as the program, running in the browser. */
+  (function () {
+    var box = document.getElementById("tryLive");
+    var inp = document.getElementById("tryIn");
+    var out = document.getElementById("tryOut");
+    var copy = document.getElementById("tryCopy");
+    var clear = document.getElementById("tryClear");
+    var note = document.getElementById("tryNote");
+    var hint = document.getElementById("tryHint");
+    if (!box || !inp || !out || !copy || !clear || typeof lipiConvert !== "function") return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timer = null, noteTimer = null;
+    box.hidden = false;
+    if (hint) hint.hidden = false;
+
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function paint() {
+      var v = lipiConvert(inp.value);
+      out.textContent = v;
+      copy.disabled = !v;
+      clear.disabled = !inp.value;
+    }
+    function say(text) {
+      note.textContent = text;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(function () { note.textContent = ""; }, 2000);
+    }
+    function fallbackCopy(text) {
+      var t = document.createElement("textarea"), ok = false;
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:-9999px";
+      document.body.appendChild(t);
+      t.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t);
+      say(ok ? "Copied" : "Select the text and copy it");
+    }
+    function play(word) {
+      stop();
+      inp.value = "";
+      paint();
+      if (still) { inp.value = word; paint(); return; }
+      var n = 0;
+      timer = setInterval(function () {
+        n++;
+        inp.value = word.slice(0, n);
+        paint();
+        if (n >= word.length) stop();
+      }, 90);
+    }
+
+    inp.addEventListener("input", function () { stop(); paint(); });
+    clear.addEventListener("click", function () { stop(); inp.value = ""; paint(); inp.focus(); });
+    copy.addEventListener("click", function () {
+      var text = out.textContent;
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say("Copied"); }, function () { fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    });
+    [].forEach.call(document.querySelectorAll(".try .pair"), function (row) {
+      var k = row.querySelector("kbd");
+      if (!k) return;
+      var word = k.textContent;
+      row.classList.add("is-live");
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.setAttribute("aria-label", "Try " + word);
+      row.addEventListener("click", function () { play(word); });
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(word); }
+      });
+    });
+    paint();
+  })();
 })();
 
 /* Works in slideshow: tabs, previous and next, pause, dots, arrow keys and swipe. */
