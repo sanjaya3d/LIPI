@@ -589,6 +589,29 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   footer{padding-top:44px}
 }
 
+/* ===== Part 6: page effects (progress bar, current section, reveal, counters, copy buttons) ===== */
+.top .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent-fill);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.top.scrolled{box-shadow:0 10px 28px -18px rgba(0,0,0,.65)}
+.nav a[aria-current="true"]{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.mobile-nav a[aria-current="true"]{color:var(--text);background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rvd,0ms)}
+.rv.in{opacity:1;transform:none}
+.stat .num{font-variant-numeric:tabular-nums}
+.cpwrap{white-space:nowrap}
+.cp{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:6px;padding:0;vertical-align:middle;border:1px solid var(--edge2);border-radius:7px;background:var(--surface2);color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.cp svg{width:14px;height:14px}
+.cp:hover{border-color:var(--accent);color:var(--text)}
+.cp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cp.done{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--accent-fill);color:var(--on-accent);box-shadow:0 10px 26px -8px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .15s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:20px;height:20px}
+.to-top:hover{background:var(--accent-hi)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,16px);padding:10px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{.rv{opacity:1!important;transform:none!important}.to-top,.toast,.cp,.top .progress{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -598,9 +621,9 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
     <a class="brand" href="#top" aria-label="LIPI home"><img src="assets/logo.png" alt="" width="34" height="34">LIPI <span class="si" lang="si">ලිපි</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#features">Features</a>
+      <a href="#quick-start">Quick start</a>
       <a href="#in-apps">Works in</a>
       <a href="#key-map">Key map</a>
-      <a href="#quick-start">Quick start</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="top-actions">
@@ -617,12 +640,13 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Main (menu)" data-open="false">
     <a href="#features">Features</a>
+    <a href="#quick-start">Quick start</a>
     <a href="#in-apps">Works in</a>
     <a href="#key-map">Key map</a>
-    <a href="#quick-start">Quick start</a>
     <a href="#faq">FAQ</a>
     <a href="https://github.com/sanjaya3d/LIPI">GitHub</a>
   </nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -710,9 +734,9 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><span class="lbl">Experience</span><span class="num">6+</span><span class="desc">Years in 3D and software development</span></div>
-        <div class="stat"><span class="lbl">Projects</span><span class="num">130+</span><span class="desc">Projects completed</span></div>
-        <div class="stat"><span class="lbl">Mat-Baker</span><span class="num hi">2.3k+</span><span class="desc">Blender add-on downloads</span></div>
+        <div class="stat"><span class="lbl">Experience</span><span class="num" data-countup="6" data-suffix="+">6+</span><span class="desc">Years in 3D and software development</span></div>
+        <div class="stat"><span class="lbl">Projects</span><span class="num" data-countup="130" data-suffix="+">130+</span><span class="desc">Projects completed</span></div>
+        <div class="stat"><span class="lbl">Mat-Baker</span><span class="num hi" data-countup="2.3" data-suffix="k+">2.3k+</span><span class="desc">Blender add-on downloads</span></div>
         <div class="stat"><span class="lbl">Open source</span><span class="num hi">LIPI</span><span class="desc">Written in Rust, free for everyone</span></div>
       </div>
     </div>
@@ -813,8 +837,8 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
         <h3>Key hints built in</h3>
-        <p>The <b>Keys</b> button shows what to type for each letter. <code>lipi --keys</code> prints the same chart.</p>
-        <p class="si-line si" lang="si"><b>Keys</b> බොත්තමෙන් එක් එක් අකුර සඳහා ටයිප් කළ යුතු දේ පෙන්වයි. <code>lipi --keys</code> මඟින් එම වගුවම මුද්&zwj;රණය කරයි.</p>
+        <p>The <b>Keys</b> button shows what to type for each letter. <code data-copy>lipi --keys</code> prints the same chart.</p>
+        <p class="si-line si" lang="si"><b>Keys</b> බොත්තමෙන් එක් එක් අකුර සඳහා ටයිප් කළ යුතු දේ පෙන්වයි. <code data-copy>lipi --keys</code> මඟින් එම වගුවම මුද්&zwj;රණය කරයි.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></div>
@@ -1054,7 +1078,7 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
     </div>
     <div class="tip-note">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <div><p>You can use your own FM Abhaya table. Copy <code>src/legacy_map.txt</code> next to the exe, edit it, and restart the program. Or start with <code>lipi --map my.txt</code>.</p><p class="si-line si" lang="si">ඔබට ඔබේම FM Abhaya වගුවක් භාවිත කළ හැක. <code>src/legacy_map.txt</code> ගොනුව exe එක අසලට පිටපත් කර, එය සංස්කරණය කර, වැඩසටහන නැවත ආරම්භ කරන්න. නැතහොත් <code>lipi --map my.txt</code> මඟින් ආරම්භ කරන්න.</p></div>
+      <div><p>You can use your own FM Abhaya table. Copy <code>src/legacy_map.txt</code> next to the exe, edit it, and restart the program. Or start with <code data-copy>lipi --map my.txt</code>.</p><p class="si-line si" lang="si">ඔබට ඔබේම FM Abhaya වගුවක් භාවිත කළ හැක. <code>src/legacy_map.txt</code> ගොනුව exe එක අසලට පිටපත් කර, එය සංස්කරණය කර, වැඩසටහන නැවත ආරම්භ කරන්න. නැතහොත් <code data-copy>lipi --map my.txt</code> මඟින් ආරම්භ කරන්න.</p></div>
     </div>
   </div>
 </section>
@@ -1143,11 +1167,11 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
         <details class="q"><summary><span class="qt">I type, but I only get English letters.<span class="si" lang="si">මම ටයිප් කරනවා, නමුත් ලැබෙන්නේ ඉංග්&zwj;රීසි අකුරු පමණි.</span></span></summary><div class="ans"><p>Check that Sinhala typing is on (the switch in the window says ON). Tap your on or off key once to change it. Also, if the app you are typing in runs as administrator, run LIPI as administrator too, or Windows will not let LIPI see the keys.</p><p class="si-line si" lang="si">Sinhala typing on වී ඇත්දැයි පරීක්ෂා කරන්න (window එකේ ඇති switch එකේ ON ලෙස පෙන්විය යුතුය). එය වෙනස් කිරීමට ඔබේ on හෝ off යතුර එක් වරක් එබන්න. එමෙන්ම, ඔබ ටයිප් කරන මෘදුකාංගය administrator ලෙස ක්&zwj;රියා කරන්නේ නම්, LIPI ද administrator ලෙස run කරන්න, නැතහොත් Windows විසින් LIPI හට යතුරු දැකීමට ඉඩ නොදෙයි.</p></div></details>
         <details class="q"><summary><span class="qt">The text looks like strange symbols.<span class="si" lang="si">අකුරු අමුතු සංකේත මෙන් පෙනේ.</span></span></summary><div class="ans"><p>That is normal for legacy (FM Abhaya) output when the font is not FM Abhaya. Install the FM Abhaya font and choose it in the app, or switch LIPI to Unicode output.</p><p class="si-line si" lang="si">Font එක FM Abhaya නොවන විට legacy (FM Abhaya) ප්&zwj;රතිදානයේදී මෙය සාමාන්&zwj;යයි. FM Abhaya font එක install කර මෘදුකාංගයේදී එය තෝරන්න, නැතහොත් LIPI Unicode ප්&zwj;රතිදානයට මාරු කරන්න.</p></div></details>
         <details class="q"><summary><span class="qt">In legacy mode the full stop shows as a curl in Photoshop, Premiere Pro or Word.<span class="si" lang="si">Legacy මාදිලියේදී Photoshop, Premiere Pro හෝ Word හි තිත (.) වක්&zwj;ර සලකුණක් ලෙස පෙනේ.</span></span></summary><div class="ans"><p>The app is changing the straight apostrophe, which FM Abhaya uses for the full stop, into a curly "smart quote". Turn smart quotes off in that app. The steps are in <a href="#smart-quotes">Smart quotes</a> above.</p><p class="si-line si" lang="si">FM Abhaya විසින් තිත සඳහා භාවිත කරන සෘජු apostrophe එක, මෘදුකාංගය විසින් වක්&zwj;ර "smart quote" එකක් බවට වෙනස් කරයි. එම මෘදුකාංගයේ smart quotes ක්&zwj;රියා විරහිත කරන්න. ඒ සඳහා පියවර ඉහළ ඇති <a href="#smart-quotes">Smart quotes</a> කොටසේ ඇත.</p></div></details>
-        <details class="q"><summary><span class="qt">Can I change the keys that switch typing and output?<span class="si" lang="si">ටයිප් කිරීම සහ ප්&zwj;රතිදානය මාරු කරන යතුරු වෙනස් කළ හැකිද?</span></span></summary><div class="ans"><p>Yes. Edit <code>on_off_key</code> and <code>output_key</code> in <code>settings.txt</code>. To open its folder, press <b>Win + R</b>, type <code>%APPDATA%\LIPI</code> and press Enter. The choices are RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock and Pause, and the two keys must be different. Save the file and restart LIPI.</p><p class="si-line si" lang="si">ඔව්. <code>settings.txt</code> හි <code>on_off_key</code> සහ <code>output_key</code> වෙනස් කරන්න. එහි folder එක විවෘත කිරීමට <b>Win + R</b> එබූ පසු <code>%APPDATA%\LIPI</code> ටයිප් කර Enter එබන්න. තෝරාගත හැකි යතුරු: RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock සහ Pause වේ. යතුරු දෙක එකිනෙකට වෙනස් විය යුතුය. ගොනුව save කර LIPI නැවත ආරම්භ කරන්න.</p></div></details>
+        <details class="q"><summary><span class="qt">Can I change the keys that switch typing and output?<span class="si" lang="si">ටයිප් කිරීම සහ ප්&zwj;රතිදානය මාරු කරන යතුරු වෙනස් කළ හැකිද?</span></span></summary><div class="ans"><p>Yes. Edit <code>on_off_key</code> and <code>output_key</code> in <code>settings.txt</code>. To open its folder, press <b>Win + R</b>, type <code data-copy>%APPDATA%\LIPI</code> and press Enter. The choices are RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock and Pause, and the two keys must be different. Save the file and restart LIPI.</p><p class="si-line si" lang="si">ඔව්. <code>settings.txt</code> හි <code>on_off_key</code> සහ <code>output_key</code> වෙනස් කරන්න. එහි folder එක විවෘත කිරීමට <b>Win + R</b> එබූ පසු <code data-copy>%APPDATA%\LIPI</code> ටයිප් කර Enter එබන්න. තෝරාගත හැකි යතුරු: RightCtrl, LeftCtrl, RightShift, LeftShift, RightAlt, LeftAlt, ScrollLock සහ Pause වේ. යතුරු දෙක එකිනෙකට වෙනස් විය යුතුය. ගොනුව save කර LIPI නැවත ආරම්භ කරන්න.</p></div></details>
         <details class="q"><summary><span class="qt">How do I start LIPI when Windows starts?<span class="si" lang="si">Windows ආරම්භ වන විට LIPI ආරම්භ කරගන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Click the gear in the title bar and turn on <b>Run on Windows Startup</b>. To start hidden in the tray, turn on <b>Start Minimized to Tray</b> too. If the switch goes back to OFF after you move <code>lipi.exe</code> to another folder, turn it on again.</p><p class="si-line si" lang="si">Title bar එකේ ඇති gear අයිකනය ක්ලික් කර <b>Run on Windows Startup</b> on කරන්න. Tray එකේ සැඟවී ආරම්භ වීමට <b>Start Minimized to Tray</b> ද on කරන්න. <code>lipi.exe</code> වෙනත් folder එකකට ගෙන ගිය පසු switch එක නැවත OFF වුවහොත්, එය නැවත on කරන්න.</p></div></details>
         <details class="q"><summary><span class="qt">I started LIPI again and nothing opened.<span class="si" lang="si">මම LIPI නැවත ආරම්භ කළා, නමුත් කිසිවක් විවෘත වූයේ නැත.</span></span></summary><div class="ans"><p>Only one LIPI runs at a time. Starting it again brings the first window back, even if it is hidden in the tray (Hidden Icons, the ^ arrow near the clock). If it cannot reach the first one, it shows a message that LIPI is already running.</p><p class="si-line si" lang="si">එකවර ක්&zwj;රියාත්මක වන්නේ එක් LIPI එකක් පමණි. එය නැවත ආරම්භ කළ විට, tray එකේ සැඟවී තිබුණත් (Hidden Icons, ඔරලෝසුව අසල ඇති ^ ඊතලය) පළමු window එක නැවත ඉදිරියට පැමිණේ. පළමු එක වෙත ළඟා විය නොහැකි නම්, LIPI දැනටමත් ක්&zwj;රියාත්මක වන බවට පණිවිඩයක් පෙන්වයි.</p></div></details>
         <details class="q"><summary><span class="qt">How do I close LIPI?<span class="si" lang="si">LIPI වසා දමන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Right click the tray icon and choose <b>Exit</b>, or click the X in the window.</p><p class="si-line si" lang="si">Tray අයිකනය මත දකුණු ක්ලික් කර <b>Exit</b> තෝරන්න, නැතහොත් window එකේ ඇති X ක්ලික් කරන්න.</p></div></details>
-        <details class="q"><summary><span class="qt">How do I remove LIPI?<span class="si" lang="si">LIPI ඉවත් කරන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Turn off <b>Run on Windows Startup</b> in Settings if you turned it on. Then close LIPI, delete <code>lipi.exe</code> and the folder <code>%APPDATA%\LIPI</code>. Nothing else is installed.</p><p class="si-line si" lang="si"><b>Run on Windows Startup</b> on කර තිබුණේ නම් Settings හි එය off කරන්න. ඉන්පසු LIPI වසා දමා, <code>lipi.exe</code> සහ <code>%APPDATA%\LIPI</code> folder එක මකා දමන්න. වෙනත් කිසිවක් install වී නැත.</p></div></details>
+        <details class="q"><summary><span class="qt">How do I remove LIPI?<span class="si" lang="si">LIPI ඉවත් කරන්නේ කෙසේද?</span></span></summary><div class="ans"><p>Turn off <b>Run on Windows Startup</b> in Settings if you turned it on. Then close LIPI, delete <code>lipi.exe</code> and the folder <code data-copy>%APPDATA%\LIPI</code>. Nothing else is installed.</p><p class="si-line si" lang="si"><b>Run on Windows Startup</b> on කර තිබුණේ නම් Settings හි එය off කරන්න. ඉන්පසු LIPI වසා දමා, <code>lipi.exe</code> සහ <code data-copy>%APPDATA%\LIPI</code> folder එක මකා දමන්න. වෙනත් කිසිවක් install වී නැත.</p></div></details>
         <details class="q"><summary><span class="qt">Does it work on Mac or Linux?<span class="si" lang="si">Mac හෝ Linux වල වැඩ කරයිද?</span></span></summary><div class="ans"><p>No. LIPI is Windows only, because it uses the Windows keyboard hook.</p><p class="si-line si" lang="si">නැත. LIPI Windows සඳහා පමණි, මන්ද එය Windows keyboard hook එක භාවිත කරයි.</p></div></details>
     </div>
   </div>
@@ -1323,6 +1347,8 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
     </div>
   </div>
 </footer>
+
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
 
 <script>
 (function () {
@@ -1733,6 +1759,173 @@ footer{border-top:1px solid var(--edge);background:var(--band);padding:56px 0 28
   }
   input.addEventListener("input", render);
   render();
+})();
+
+/* Page effects: progress bar, current section in the menu, reveal on scroll,
+   count-up numbers, back to top, and copy buttons. Without JavaScript the page is complete as it is. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var hasIO = "IntersectionObserver" in window;
+
+  /* ---- Reading progress, header shadow, back to top ---- */
+  var bar = document.getElementById("progress");
+  var head = document.querySelector("header.top");
+  var toTop = document.getElementById("toTop");
+  var ticking = false;
+  function update() {
+    var y = window.pageYOffset || root.scrollTop;
+    var max = Math.max(1, root.scrollHeight - window.innerHeight);
+    if (bar) bar.style.transform = "scaleX(" + Math.min(1, y / max).toFixed(4) + ")";
+    if (head) head.classList.toggle("scrolled", y > 8);
+    if (toTop) toTop.classList.toggle("on", y > 900);
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+
+  /* ---- Current section in the menu. Sections that are not in the menu belong to the nearest topic. ---- */
+  if (hasIO) {
+    var MAP = [
+      ["features", "features"], ["quick-start", "quick-start"], ["in-apps", "in-apps"],
+      ["how-to-type", "key-map"], ["key-map", "key-map"], ["output", "key-map"],
+      ["smart-quotes", "key-map"], ["faq", "faq"]
+    ];
+    var inBand = {};
+    var links = document.querySelectorAll('.nav a[href^="#"], .mobile-nav a[href^="#"]');
+    var paintNav = function () {
+      var target = "";
+      for (var i = 0; i < MAP.length; i++) { if (inBand[MAP[i][0]]) { target = MAP[i][1]; break; } }
+      for (var j = 0; j < links.length; j++) {
+        if (links[j].getAttribute("href") === "#" + target) links[j].setAttribute("aria-current", "true");
+        else links[j].removeAttribute("aria-current");
+      }
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { inBand[e.target.id] = e.isIntersecting; });
+      paintNav();
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    MAP.forEach(function (m) { var el = document.getElementById(m[0]); if (el) spy.observe(el); });
+  }
+
+  /* ---- Reveal on scroll. Only things below the first screen are hidden, so nothing jumps on load. ---- */
+  if (hasIO && !still) {
+    var items = document.querySelectorAll(".sec-head,.card,.fblock,.steps li,.rules li,.stat,.warn,.status,.cta-card");
+    var seen = [];
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        reveal.unobserve(el);
+        el.classList.add("in");
+        /* Afterwards the element goes back to its normal style, so its hover effects work as before. */
+        setTimeout(function () { el.classList.remove("rv", "in"); el.style.removeProperty("--rvd"); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      if (el.getBoundingClientRect().top < window.innerHeight) continue;
+      var n = 0;
+      for (var k = 0; k < seen.length; k++) { if (seen[k].p === el.parentNode) n++; }
+      seen.push({ p: el.parentNode });
+      el.style.setProperty("--rvd", Math.min(n, 4) * 70 + "ms");
+      el.classList.add("rv");
+      reveal.observe(el);
+    }
+  }
+
+  /* ---- Count-up numbers (the Creator stats) ---- */
+  var nums = document.querySelectorAll(".num[data-countup]");
+  function fmt(v, dec) { return dec ? v.toFixed(dec) : String(Math.round(v)); }
+  function count(el) {
+    var raw = el.getAttribute("data-countup"), to = parseFloat(raw);
+    var dec = (raw.split(".")[1] || "").length, suf = el.getAttribute("data-suffix") || "", t0 = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e, dec) + suf;
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = fmt(to, dec) + suf;
+    }
+    requestAnimationFrame(frame);
+  }
+  if (hasIO && !still && nums.length) {
+    var counter = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        counter.unobserve(e.target);
+        count(e.target);
+      });
+    }, { threshold: 0.6 });
+    for (var c = 0; c < nums.length; c++) {
+      var num = nums[c];
+      num.textContent = fmt(0, 0) + (num.getAttribute("data-suffix") || "");
+      counter.observe(num);
+    }
+  }
+
+  /* ---- Copy buttons next to commands and paths ---- */
+  var toastEl = null, toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1600);
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var t = document.createElement("textarea"), ok = false;
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:-9999px";
+      document.body.appendChild(t);
+      t.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  [].forEach.call(document.querySelectorAll("code[data-copy]"), function (code) {
+    var text = code.textContent;
+    var wrap = document.createElement("span");
+    wrap.className = "cpwrap";
+    code.parentNode.insertBefore(wrap, code);
+    wrap.appendChild(code);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cp";
+    btn.innerHTML = ICON_COPY;
+    btn.setAttribute("aria-label", "Copy " + text);
+    wrap.appendChild(btn);
+    var timer = null;
+    btn.addEventListener("click", function () {
+      copyText(text, function (ok) {
+        toast(ok ? "Copied" : "Press Ctrl+C to copy");
+        if (!ok) return;
+        btn.classList.add("done");
+        btn.innerHTML = ICON_DONE;
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.classList.remove("done"); btn.innerHTML = ICON_COPY; }, 1600);
+      });
+    });
+  });
 })();
 </script>
 </body>
